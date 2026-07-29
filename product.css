@@ -458,3 +458,116 @@ hr{
 .sofa-image-2 img{
     background-color: #F9F1E7;
 }
+
+
+@media (max-width: 768px){
+
+    .description-div{
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .description-div h3{
+        font-size: 18px;
+    }
+
+    .description-text{
+        padding: 0 15px;
+    }
+
+    .description-text p{
+        width: 100%;
+        font-size: 14px;
+        text-align: left;
+    }
+
+    .sofa-image{
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .sofa-image img{
+        max-width: 100%;
+    }
+}
+
+
+
+@media (max-width: 992px){
+
+    .description-text p{
+        width: 90%;
+    }
+
+    .sofa-image{
+        gap: 30px;
+        justify-content: center;
+    }
+
+    .sofa-image-1 img,
+    .sofa-image-2 img{
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+    }
+
+    .sofa-image-1 img{
+        margin-left: 0;
+    }
+}
+
+
+
+
+@media (max-width: 768px){
+
+    .description-div{
+        flex-wrap: wrap;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .description-div h3{
+        font-size: 18px;
+    }
+
+    .description-text{
+        padding: 0 20px;
+    }
+
+    .description-text p{
+        width: 100%;
+        font-size: 14px;
+        line-height: 1.7;
+        text-align: left;
+    }
+
+    .sofa-image{
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .sofa-image-1 img,
+    .sofa-image-2 img{
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        margin-left: 0;
+    }
+}
+
+
+
+@media (max-width: 480px){
+
+    .description-div h3{
+        font-size: 16px;
+    }
+
+    .description-text p{
+        font-size: 13px;
+        line-height: 1.6;
+    }
+}
