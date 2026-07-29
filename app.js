@@ -150,3 +150,63 @@ if (plus && minus && qty) {
     };
 
 }
+
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const cartToggle = document.getElementById('cartToggle');
+  const cartClose  = document.getElementById('cartClose');
+  const cartPanel  = document.getElementById('cartPanel');
+  const cartOverlay = document.getElementById('cartOverlay');   // renamed
+  const cartItems  = document.getElementById('cartItems');
+  const subtotalEl = document.getElementById('subtotalValue');
+
+  function openCart(){
+    cartPanel.classList.add('active');
+    cartOverlay.classList.add('active');                        // renamed
+    cartPanel.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCart(){
+    cartPanel.classList.remove('active');
+    cartOverlay.classList.remove('active');                     // renamed
+    cartPanel.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+
+  cartToggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    openCart();
+  });
+
+  cartClose.addEventListener('click', closeCart);
+  cartOverlay.addEventListener('click', closeCart);              // renamed
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeCart();
+  });
+
+  function formatPKR(num){
+    return 'Rs. ' + num.toLocaleString('en-PK', {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+
+  function updateSummary(){
+    const items = cartItems.querySelectorAll('.cart-item');
+    let total = 0;
+    items.forEach(item => total += Number(item.dataset.price));
+    subtotalEl.textContent = formatPKR(total);
+
+    if (items.length === 0) {
+      cartItems.innerHTML = '<p class="empty-state">Your cart is empty.</p>';
+    }
+  }
+
+  cartItems.addEventListener('click', (e) => {
+    if (e.target.closest('.remove-item')) {
+      e.target.closest('.cart-item').remove();
+      updateSummary();
+    }
+  });
+});
