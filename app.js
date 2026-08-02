@@ -225,7 +225,7 @@ const plusBtn = document.querySelector(".qty-plus");
 const qtyInput = document.querySelector(".qty-input");
 
 const unitPrice = 250000;
-
+                                            
 const subtotalPrice = document.querySelector(".subtotal-price");
 const summarySubtotal = document.getElementById("summarySubtotal");
 const summaryTotal = document.getElementById("summaryTotal");
