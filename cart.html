@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+     <link rel="icon" href="./images/nav-bar_logo.png">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./cart.css">
+    <link rel="stylesheet" href="./shop.css">
+    <script defer src="./app.js"></script>
+</head>
+<body>
+    
+    <nav class="nav-bar">
+        <div class="nav-logo">
+        <img src="./images/nav-bar_logo.png">
+        <h1>Furniro</h1>
+        </div>
+
+        <div class="nav">
+            <ul class="nav-links">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./shop.html">Shop</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="icon">
+            <i class="fa-solid fa-circle-user"></i>
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <i class="fa-regular fa-heart"></i>
+            <i class="fa-solid fa-cart-shopping" id="cartToggle"></i>
+        </div>
+    </nav>
+
+
+    <section class="shop-hero-section">
+        <div class="shop-img">
+            <img src="./images/shop-hero-section.png">
+        </div>
+
+        <div class="shop-text">
+            <h1>Cart</h1>
+            <p>Home > </p>
+            <p>Cart</p>
+        </div>
+    </section>
+
+
+
+        <div class="cart-overlay" id="cartOverlay"></div>
+
+<aside class="cart-panel" id="cartPanel" aria-hidden="true">
+  <div class="cart-header">
+    <h2>Shopping Cart</h2>
+    <button class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+  </div>
+
+  <div class="cart-items" id="cartItems">
+    <div class="cart-item" data-price="250000">
+      <img src="./image/product-img-1.png" alt="Asgaard sofa">
+      <div class="cart-item-info">
+        <h4>Asgaard sofa</h4>
+        <p>1 &times;</p>
+        <p class="price-line"><span>Rs. 250,000.00</span></p>
+      </div>
+      <button class="remove-item" aria-label="Remove item">&times;</button>
+    </div>
+
+    <div class="cart-item" data-price="270000">
+      <img src="./image/sofa-1.png" alt="Casaliving Wood">
+      <div class="cart-item-info">
+        <h4>Casaliving Wood</h4>
+        <p>1 &times;</p>
+        <p class="price-line"><span>Rs. 270,000.00</span></p>
+      </div>
+      <button class="remove-item" aria-label="Remove item">&times;</button>
+    </div>
+  </div>
+
+  <div class="cart-footer">
+    <div class="subtotal-row">
+      <span>Subtotal</span>
+      <span id="subtotalValue">Rs. 520,000.00</span>
+    </div>
+    <div class="cart-actions">
+      <a href="#">Cart</a>
+      <a href="#" class="filled">Checkout</a>
+      <a href="./comparison.html">Comparison</a>
+    </div>
+  </div>
+</aside>
+
+
+
+<section class="shopping-cart-area">
+    <div class="shopping-cart-left">
+
+        <div class="cart-header-row">
+            <span>Product</span>
+            <span>Price</span>
+            <span>Quantity</span>
+            <span>Subtotal</span>
+        </div>
+
+
+        <div class="cart-product-row">
+            <div class="cart-product-box">
+                <img src="./image/product-img-1.png" alt="">
+                <p>Asgaard sofa</p>
+            </div>
+
+            <div class="cart-price">
+                Rs. <span class="unit-price">250000</span>.00
+            </div>
+
+            <div class="cart-qty-box">
+                <button class="qty-minus">-</button>
+                <input type="text" value="1" class="qty-input" readonly>
+                <button class="qty-plus">+</button>
+            </div>
+
+            <div class="cart-subtotal">
+                Rs. <span class="subtotal-price">250000</span>.00
+            </div>
+
+            <button class="remove-item">🗑</button>
+
+        </div>
+
+    </div>
+
+
+    <div class="order-summary">
+        <h2>Cart Totals</h2>
+        <div class="summary-line">
+            <span>Subtotal</span>
+            <span id="summarySubtotal">Rs. 250000.00</span>
+        </div>
+
+        <div class="summary-line final-total">
+            <span>Total</span>
+            <span id="summaryTotal">Rs. 250000.00</span>
+        </div>
+
+        <button class="checkout-btn">
+            Check Out
+        </button>
+
+    </div>
+</section>
+
+
+
+        <section class="four-icons-section">
+
+            <div class="high-quality">
+                <img src="./images/high-qua.png" width="42px" height="42px">
+
+                <div class="high-qua-text">
+                 <h1>High Quality</h1>
+                 <p>crafted from top materials</p>
+                </div>
+            </div>
+
+            <div class="warranty-section">
+                <img src="./images/warranty-icon.png" width="42px" height="42px">
+
+                <div class="warranty-text">
+                 <h1>Warranty Protection</h1>
+                 <p>Over 2 Years</p>
+                </div>
+            </div>
+
+            <div class="free-shipping">
+                <img src="./images/free-shipping.png" width="42px" height="42px">
+
+                <div class="free-shipping-text">
+                 <h1>Free Shipping</h1>
+                 <p>Order over 150$</p>
+                </div>
+            </div>
+
+            <div class="support-section">
+                <img src="./images/support.png" width="39px" height="42px">
+
+                <div class="support-text">
+                 <h1>24 / 7 Support</h1>
+                 <p>Dedicated Support</p>
+                </div>
+            </div>
+
+        </section>
+
+
+
+
+          <footer class="footer">
+    <div class="footer-section-1">
+        <h1>Funiro</h1>
+        <p>400 University Drive Suite 200 Coral Gables.</p>
+        <p>FL 33134 USA</p>
+    </div>
+
+    <div class="footer-section-2">
+        <p>Links</p>
+        <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./shop.html">Shop</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </div>
+
+    <div class="footer-section-3">
+        <p>Help</p>
+        <ul>
+            <li><a href="#">Payment Option</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Privacy Policies</a></li>
+        </ul>
+    </div>
+
+    <div class="footer-section-4">
+        <p>Newsletter</p>
+        <form>
+        <input type="email" placeholder="Enter Your email address">
+        <button>SUBSCRIBE</button>
+    </form>
+    </div>
+  </footer>
+
+  <hr>
+  <p class="footer-para">2023 furino. All rights reverved</p>
+</body>
+</html>
