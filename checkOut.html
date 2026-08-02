@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check out</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="icon" href="./images/nav-bar_logo.png">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./checkOut.css">
+    <link rel="stylesheet" href="./shop.css">
+    <script defer src="./app.js"></script>
+</head>
+<body>
+    
+    <nav class="nav-bar">
+        <div class="nav-logo">
+        <img src="./images/nav-bar_logo.png">
+        <h1>Furniro</h1>
+        </div>
+
+        <div class="nav">
+            <ul class="nav-links">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./shop.html">Shop</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="icon">
+            <i class="fa-solid fa-circle-user"></i>
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <i class="fa-regular fa-heart"></i>
+            <i class="fa-solid fa-cart-shopping" id="cartToggle"></i>
+        </div>
+    </nav>
+
+
+
+    <section class="shop-hero-section">
+        <div class="shop-img">
+            <img src="./images/shop-hero-section.png">
+        </div>
+
+        <div class="shop-text">
+            <img src="./images/nav-bar_logo.png">
+            <h1>Checkout</h1>
+            <p>Home > </p>
+            <p>CheckOut</p>
+        </div>
+    </section>
+
+        <div class="cart-overlay" id="cartOverlay"></div>
+
+<aside class="cart-panel" id="cartPanel" aria-hidden="true">
+  <div class="cart-header">
+    <h2>Shopping Cart</h2>
+    <button class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+  </div>
+
+  <div class="cart-items" id="cartItems">
+    <div class="cart-item" data-price="250000">
+      <img src="./image/product-img-1.png" alt="Asgaard sofa">
+      <div class="cart-item-info">
+        <h4>Asgaard sofa</h4>
+        <p>1 &times;</p>
+        <p class="price-line"><span>Rs. 250,000.00</span></p>
+      </div>
+      <button class="remove-item" aria-label="Remove item">&times;</button>
+    </div>
+
+    <div class="cart-item" data-price="270000">
+      <img src="./image/sofa-1.png" alt="Casaliving Wood">
+      <div class="cart-item-info">
+        <h4>Casaliving Wood</h4>
+        <p>1 &times;</p>
+        <p class="price-line"><span>Rs. 270,000.00</span></p>
+      </div>
+      <button class="remove-item" aria-label="Remove item">&times;</button>
+    </div>
+  </div>
+
+  <div class="cart-footer">
+    <div class="subtotal-row">
+      <span>Subtotal</span>
+      <span id="subtotalValue">Rs. 520,000.00</span>
+    </div>
+    <div class="cart-actions">
+      <a href="./cart.html">Cart</a>
+      <a href="./checkOut.html" class="filled">Checkout</a>
+      <a href="./comparison.html">Comparison</a>
+    </div>
+  </div>
+</aside>
+
+</body>
+</html>
