@@ -158,20 +158,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const cartToggle = document.getElementById('cartToggle');
   const cartClose  = document.getElementById('cartClose');
   const cartPanel  = document.getElementById('cartPanel');
-  const cartOverlay = document.getElementById('cartOverlay');   // renamed
+  const cartOverlay = document.getElementById('cartOverlay');
   const cartItems  = document.getElementById('cartItems');
   const subtotalEl = document.getElementById('subtotalValue');
 
   function openCart(){
     cartPanel.classList.add('active');
-    cartOverlay.classList.add('active');                        // renamed
+    cartOverlay.classList.add('active');
     cartPanel.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';
   }
 
   function closeCart(){
     cartPanel.classList.remove('active');
-    cartOverlay.classList.remove('active');                     // renamed
+    cartOverlay.classList.remove('active');
     cartPanel.setAttribute('aria-hidden','true');
     document.body.style.overflow = '';
   }
@@ -182,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   cartClose.addEventListener('click', closeCart);
-  cartOverlay.addEventListener('click', closeCart);              // renamed
+  cartOverlay.addEventListener('click', closeCart);
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeCart();
@@ -210,3 +210,4 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
