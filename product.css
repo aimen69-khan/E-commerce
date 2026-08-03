@@ -280,7 +280,6 @@ hr{
 }
 
 
-
 @media (max-width: 768px){
 
     .product-details{
@@ -366,6 +365,7 @@ hr{
 
 
 
+
 @media (max-width: 480px){
 
     .product-details{
@@ -424,7 +424,6 @@ hr{
     align-items: center;
     gap: 30px;
 }
-
 
 
 .description-text{

@@ -1,17 +1,110 @@
 const cards = document.querySelectorAll(".cards");
+const cartOverlay = document.getElementById("cartOverlay");
+const cartPanel = document.getElementById("cartPanel");
+const cartClose = document.getElementById("cartClose");
+const cartItemsContainer = document.getElementById("cartItems");
+const subtotalValue = document.getElementById("subtotalValue");
 
+const CART_KEY = "myCart";
+
+// ---------- Helpers ----------
+function formatRupiah(num) {
+    return "Rp " + num.toLocaleString("id-ID");
+}
+
+function parsePrice(text) {
+    return parseInt(text.replace(/[^\d]/g, ""), 10) || 0;
+}
+
+function getCart() {
+    try {
+        return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function saveCart(cart) {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+
+// ---------- Cart panel open/close ----------
+function openCart() {
+    cartPanel.classList.add("active");
+    cartOverlay.classList.add("active");
+    cartPanel.setAttribute("aria-hidden", "false");
+}
+
+function closeCart() {
+    cartPanel.classList.remove("active");
+    cartOverlay.classList.remove("active");
+    cartPanel.setAttribute("aria-hidden", "true");
+}
+
+// ---------- Rendering ----------
+function renderCart() {
+    const cart = getCart();
+    cartItemsContainer.innerHTML = "";
+
+    let total = 0;
+
+    cart.forEach((product, index) => {
+        total += product.price * product.qty;
+
+        const item = document.createElement("div");
+        item.className = "cart-item";
+        item.dataset.index = index;
+
+        item.innerHTML = `
+            <img src="${product.img}" alt="${product.name}">
+            <div class="cart-item-info">
+                <h4>${product.name}</h4>
+                <p class="qty-line">${product.qty} &times;</p>
+                <p class="price-line"><span>${formatRupiah(product.price)}</span></p>
+            </div>
+            <button class="remove-item" aria-label="Remove item">&times;</button>
+        `;
+
+        item.querySelector(".remove-item").addEventListener("click", () => {
+            removeFromCart(index);
+        });
+
+        cartItemsContainer.appendChild(item);
+    });
+
+    subtotalValue.textContent = formatRupiah(total);
+}
+
+// ---------- Cart operations ----------
+function addToCart(product) {
+    const cart = getCart();
+    const existing = cart.find(p => p.name === product.name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({ ...product, qty: 1 });
+    }
+
+    saveCart(cart);
+    renderCart();
+    openCart();
+}
+
+function removeFromCart(index) {
+    const cart = getCart();
+    cart.splice(index, 1);
+    saveCart(cart);
+    renderCart();
+}
+
+// ---------- Card interactions ----------
 cards.forEach(card => {
-
     const overlay = card.querySelector(".overlay");
 
     if (overlay) {
-        card.addEventListener("mouseenter", () => {
-            overlay.style.opacity = "1";
-        });
-
-        card.addEventListener("mouseleave", () => {
-            overlay.style.opacity = "0";
-        });
+        card.addEventListener("mouseenter", () => overlay.style.opacity = "1");
+        card.addEventListener("mouseleave", () => overlay.style.opacity = "0");
     }
 
     card.addEventListener("click", () => {
@@ -23,81 +116,23 @@ cards.forEach(card => {
     if (addToCartBtn) {
         addToCartBtn.addEventListener("click", (e) => {
             e.stopPropagation();
+
+            const name = card.querySelector(".content h2").textContent.trim();
+            const priceText = card.querySelector(".content .price .new").textContent.trim();
+            const price = parsePrice(priceText);
+            const img = card.querySelector(".img-box img").getAttribute("src");
+
+            addToCart({ name, price, img });
         });
     }
-
 });
 
+// ---------- Cart panel controls ----------
+if (cartClose) cartClose.addEventListener("click", closeCart);
+if (cartOverlay) cartOverlay.addEventListener("click", closeCart);
 
-
-
-const slider = document.getElementById("slider");
-const slides = document.querySelectorAll(".slide");
-const dots = document.querySelectorAll(".dot");
-const nextBtn = document.getElementById("nextBtn");
-
-if (slider && nextBtn && slides.length > 0 && dots.length > 0) {
-
-    let currentIndex = 0;
-    const slideWidth = 325;
-
-    function updateSlider() {
-
-        slides.forEach(slide => {
-            slide.classList.remove("active");
-        });
-
-        dots.forEach(dot => {
-            dot.classList.remove("active");
-        });
-
-        slides[currentIndex].classList.add("active");
-        dots[currentIndex].classList.add("active");
-
-        slider.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
-
-    }
-
-    nextBtn.addEventListener("click", () => {
-
-        currentIndex++;
-
-        if (currentIndex >= slides.length) {
-            currentIndex = 0;
-        }
-
-        updateSlider();
-
-    });
-
-    dots.forEach((dot, index) => {
-
-        dot.addEventListener("click", () => {
-
-            currentIndex = index;
-            updateSlider();
-
-        });
-
-    });
-
-    setInterval(() => {
-
-        currentIndex++;
-
-        if (currentIndex >= slides.length) {
-            currentIndex = 0;
-        }
-
-        updateSlider();
-
-    }, 5000);
-
-    updateSlider();
-}
-
-
-
+// ---------- Init: load cart from storage on page load ----------
+renderCart();
 
 const thumbs = document.querySelectorAll(".thumb");
 const mainImg = document.getElementById("mainImg");

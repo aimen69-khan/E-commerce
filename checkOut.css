@@ -132,6 +132,7 @@ hr{
     color:#000;
 }
 
+
 .input-box input,
 .input-box select,
 .input-box textarea{
@@ -145,6 +146,7 @@ hr{
     background:#fff;
     transition:0.3s;
 }
+
 
 .input-box textarea{
     height:120px;
@@ -191,6 +193,7 @@ hr{
     }
 
 }
+
 
 
 @media (max-width: 768px){

@@ -103,16 +103,19 @@
     margin-bottom:35px;
 }
 
+
 .summary-line{
     display:flex;
     justify-content:space-between;
     margin-bottom:25px;
 }
 
+
 .final-total span:last-child{
     color:#B88E2F;
     font-weight:bold;
 }
+
 
 .checkout-btn{
     width:100%;

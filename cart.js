@@ -49,6 +49,7 @@ minusBtn.addEventListener("click", () => {
 updateCart();
 
 
+
 function goToCheckout(){
     location.href = './checkOut.html';
 }

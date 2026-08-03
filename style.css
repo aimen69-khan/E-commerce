@@ -1349,9 +1349,11 @@ font-size:30px;
     visibility: visible;
     pointer-events: auto;
 }
+
 .icon i {
     cursor: pointer;
 }
+
 .cart-panel {
     position: fixed;
     top: 0;
@@ -1505,6 +1507,7 @@ font-size:30px;
 .cart-actions a:hover {
     opacity: .85;
 }
+
 
 .empty-state {
     text-align: center;

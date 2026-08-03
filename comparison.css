@@ -137,6 +137,7 @@
 .below-text-h1{
     grid-column: 1 / -1;
 }
+
 .below-text-h1{
     margin-left: 10px;
 }
@@ -154,9 +155,6 @@
     line-height: 2.5;
     margin-bottom: 10px;
 }
-
-
-
 
 
 
