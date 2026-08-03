@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="./cart.css">
     <link rel="stylesheet" href="./shop.css">
     <script defer src="./app.js"></script>
+    <script defer src="./cart.js"></script>
 </head>
 <body>
     
@@ -23,7 +24,7 @@
             <ul class="nav-links">
                 <li><a href="./index.html">Home</a></li>
                 <li><a href="./shop.html">Shop</a></li>
-                <li><a href="#">About</a></li>
+                <li><a href="./about.html">About</a></li>
                 <li><a href="./contact.html">Contact</a></li>
             </ul>
         </div>
@@ -121,7 +122,7 @@
             <div class="cart-qty-box">
                 <button class="qty-minus">-</button>
                 <input type="text" value="1" class="qty-input" readonly>
-                <button class="qty-plus">+</button>
+                <button class="qty-plus" id="qty-plus">+</button>
             </div>
 
             <div class="cart-subtotal">
@@ -145,7 +146,7 @@
             <span id="summaryTotal">Rs. 250000.00</span>
         </div>
 
-        <button class="checkout-btn">
+        <button class="checkout-btn" onclick="goToCheckout()">
             Check Out
         </button>
 
@@ -197,7 +198,7 @@
 
 
 
-          <footer class="footer">
+    <footer class="footer">
     <div class="footer-section-1">
         <h1>Funiro</h1>
         <p>400 University Drive Suite 200 Coral Gables.</p>
@@ -209,8 +210,8 @@
         <ul>
             <li><a href="./index.html">Home</a></li>
             <li><a href="./shop.html">Shop</a></li>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Contact</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./contact.html">Contact</a></li>
         </ul>
     </div>
 

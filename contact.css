@@ -1,5 +1,192 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+
+.contact-text {
+    margin-top: 80px;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.contact-text h1 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.contact-text p {
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+    color: #666;
+}
+
+
+.main-contact-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 100px auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 80px;
+    align-items: flex-start;
+}
+
+
+.contact-info {
+    flex: 1;
+}
+
+.contact-section-1 {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.contact-section-1 i {
+    font-size: 24px;
+    margin-top: 5px;
+}
+
+.contact-section-1 h3 {
+    margin-bottom: 8px;
+}
+
+.contact-section-1 p {
+    max-width: 220px;
+    line-height: 1.6;
+    color: #666;
+}
+
+
+.contact-form {
+    flex: 1;
+    max-width: 500px;
+}
+
+.contact-form p {
+    padding-top: 25px;
+    padding-bottom: 10px;
+    font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    outline: none;
+    font-size: 16px;
+}
+
+.contact-form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.contact-btn button {
+    margin-top: 25px;
+    padding: 15px 60px;
+    border: none;
+    border-radius: 6px;
+    background: #B88E2F;
+    color: #fff;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.contact-btn button:hover {
+    background: #8f6c19;
+}
+
+
+
+@media (max-width: 992px) {
+
+    .main-contact-section {
+        gap: 50px;
+    }
+
+    .contact-text h1 {
+        font-size: 30px;
+    }
+
+    .contact-form {
+        max-width: 100%;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .main-contact-section {
+        flex-direction: column;
+        margin: 60px auto;
+        gap: 40px;
+    }
+
+    .contact-info,
+    .contact-form {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .contact-section-1 {
+        margin-bottom: 30px;
+    }
+
+    .contact-text {
+        margin-top: 50px;
+    }
+
+    .contact-text h1 {
+        font-size: 28px;
+    }
+
+    .contact-btn button {
+        width: 100%;
+        padding: 15px;
+    }
+
+}
+
+
+
+@media (max-width: 480px) {
+
+    .contact-text h1 {
+        font-size: 24px;
+    }
+
+    .contact-text p {
+        font-size: 14px;
+    }
+
+    .contact-section-1 {
+        gap: 15px;
+    }
+
+    .contact-section-1 i {
+        font-size: 20px;
+    }
+
+    .contact-form p {
+        font-size: 15px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .contact-btn button {
+        font-size: 15px;
+    }
+
 }

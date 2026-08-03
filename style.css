@@ -1326,8 +1326,6 @@ font-size:30px;
 
 
 
-
-
 :root{
   --gold:#B88E2F;
   --dark:#242424;
@@ -1513,4 +1511,10 @@ font-size:30px;
     color: var(--gray);
     font-size: 14px;
     padding: 60px 20px;
+}
+.fa-heart{
+    transition: 0.3s ease-in
+}
+.fa-heart:hover{
+    color: pink;
 }
